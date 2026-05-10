@@ -1,0 +1,47 @@
+#include <iostream>
+#include <string>
+#include <cctype>
+
+using namespace std;
+
+int main() {
+
+    string morse[26] = {
+        ".-", "-...", "-.-.", "-..", ".", "..-.", "--.", "....",
+        "..", ".---", "-.-", ".-..", "--", "-.", "---", ".--.",
+        "--.-", ".-.", "...", "-", "..-", "...-", ".--", "-..-",
+        "-.--", "--.."
+    };
+
+    string message;
+    string fullMorse = "";
+
+    cout << "Enter a message in English: ";
+    getline(cin, message);
+
+    for (int i = 0; i < message.length(); i++) {
+        message[i] = toupper(message[i]);
+    }
+
+    cout << "\nMorse Code Translation:\n";
+
+    for (int i = 0; i < message.length(); i++) {
+
+        char ch = message[i];
+
+        
+        if (ch >= 'A' && ch <= 'Z') {
+
+            int index = ch - 'A';
+
+            cout << ch << ": " << morse[index] << endl;
+
+            fullMorse += morse[index] + "   ";
+        }
+    }
+
+    cout << "\nFull Morse Code Message:\n";
+    cout << fullMorse << endl;
+
+    return 0;
+}
